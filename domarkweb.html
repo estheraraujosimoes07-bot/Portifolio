@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domark - Cadastro e Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#000000;
+    --dourado:#C9A347;
+    --vermelho:#8B0000;
+    --cinza:#1a1a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--preto);
+    color:#f2f2f2;
+    display:flex;
+    min-height:100vh;
+  }
+
+  .left{
+    flex:1;
+    background:url('https://images.unsplash.com/photo-1584467735871-bd5b5b4f29b8?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+    filter:brightness(0.7);
+  }
+
+  .right{
+    flex:1.2;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+  }
+
+  /* Botão de Voltar */
+  .btn-voltar{
+    align-self:flex-start;
+    margin-bottom:20px;
+    background:var(--dourado);
+    color:#000;
+    padding:8px 14px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14px;
+    text-decoration:none;
+    transition:.3s;
+  }
+  .btn-voltar:hover{
+    background:#d4b24d;
+    box-shadow:0 0 10px rgba(201,163,71,0.4);
+    transform:scale(1.03);
+  }
+
+  h1{
+    color:var(--dourado);
+    font-family:'Playfair Display',serif;
+    margin-bottom:20px;
+  }
+
+  form{
+    width:100%;
+    max-width:420px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  input, select, textarea{
+    padding:10px 12px;
+    border:none;
+    border-radius:6px;
+    background:#222;
+    color:#fff;
+  }
+
+  button{
+    background:var(--dourado);
+    color:#000;
+    border:none;
+    border-radius:8px;
+    padding:10px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .3s;
+  }
+
+  button:hover{
+    background:#d4b24d;
+    transform:scale(1.05);
+    box-shadow:0 0 12px rgba(201,163,71,0.4);
+  }
+
+  .tab-buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  .tab-buttons button{
+    flex:1;
+    background:#222;
+    color:var(--dourado);
+  }
+
+  .tab-buttons button.active{
+    background:var(--dourado);
+    color:#000;
+  }
+
+  .msg{
+    font-size:14px;
+    color:var(--vermelho);
+    height:18px;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="left"></div>
+
+<div class="right">
+
+  <!-- Botão de Voltar -->
+  <a href="index.html" class="btn-voltar">⬅ Voltar ao início</a>
+
+  <h1>Domark</h1>
+
+  <div class="tab-buttons">
+    <button id="btnCadastro" class="active" onclick="toggleTab('cadastro')">Cadastrar</button>
+    <button id="btnLogin" onclick="toggleTab('login')">Entrar</button>
+  </div>
+
+  <!-- CADASTRO -->
+  <form id="cadastroForm" action="verifica.php" method="POST" onsubmit="return cadastrar(event)">
+    <input type="text" name="nome" placeholder="Nome completo" required>
+    <input type="text" name="cpf" placeholder="CPF (somente números)" required>
+    <input type="date" name="nascimento" required>
+    <input type="email" name="email" placeholder="E-mail" required>
+    <input type="text" name="cidade" placeholder="Cidade" required>
+    <input type="text" name="estado" maxlength="2" placeholder="UF" required>
+    <input type="password" id="senhaCadastro" placeholder="Senha" required>
+    <input type="password" id="confSenha" placeholder="Confirmar senha" required>
+    <div class="msg" id="msgErro"></div>
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <!-- LOGIN -->
+  <form id="loginForm" style="display:none" onsubmit="return logar(event)">
+    <input type="email" id="loginEmail" placeholder="E-mail" required>
+    <input type="password" id="loginSenha" placeholder="Senha" required>
+    <div class="msg" id="msgLogin"></div>
+    <button type="submit">Entrar</button>
+  </form>
+
+</div>
+
+<script>
+function toggleTab(tab){
+  const cad=document.getElementById("cadastroForm");
+  const log=document.getElementById("loginForm");
+  const btnC=document.getElementById("btnCadastro");
+  const btnL=document.getElementById("btnLogin");
+  if(tab==="cadastro"){
+    cad.style.display="flex"; log.style.display="none";
+    btnC.classList.add("active"); btnL.classList.remove("active");
+  } else {
+    log.style.display="flex"; cad.style.display="none";
+    btnL.classList.add("active"); btnC.classList.remove("active");
+  }
+}
+
+// --- Cadastro com validação ---
+async function cadastrar(e){
+  e.preventDefault();
+  const senha=document.getElementById("senhaCadastro").value.trim();
+  const conf=document.getElementById("confSenha").value.trim();
+  const msg=document.getElementById("msgErro");
+
+  if(senha!==conf){
+    msg.textContent="As senhas não coincidem.";
+    return false;
+  }
+  msg.textContent="";
+
+  const form=e.target;
+  const data=new FormData(form);
+  data.append("senha",senha);
+
+  const resp=await fetch("verifica.php",{method:"POST",body:data});
+  const text=await resp.text();
+
+  if(text.includes("sucesso") || text.includes("Sucesso") || text.includes("Cadastro realizado")){
+    localStorage.setItem("userRegistered","true");
+    alert("Cadastro realizado com sucesso!");
+    window.location.href="carrinho.html";
+  } else if(text.includes("já existe") || text.includes("existe um usuário")){
+    msg.textContent="Usuário já cadastrado.";
+  } else {
+    msg.textContent="Erro ao cadastrar. Verifique os dados.";
+  }
+  return false;
+}
+
+// --- Login Simples ---
+function logar(e){
+  e.preventDefault();
+  const email=document.getElementById("loginEmail").value;
+  const senha=document.getElementById("loginSenha").value;
+  if(email && senha){
+    localStorage.setItem("userRegistered","true");
+    alert("Login realizado com sucesso!");
+    window.location.href="carrinho.html";
+  } else {
+    document.getElementById("msgLogin").textContent="Preencha todos os campos.";
+  }
+  return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domark - Loja de Bebidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#000000;
+    --dourado:#C9A347;
+    --vermelho:#8B0000;
+    --cinza:#1a1a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Poppins',sans-serif;background:var(--preto);color:#f2f2f2;}
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 28px;border-bottom:2px solid rgba(201,163,71,0.12);
+    background:#000;position:sticky;top:0;z-index:10;
+  }
+  .logo img{width:120px;filter: drop-shadow(0 0 12px rgba(201,163,71,0.35));}
+  nav a{
+    color:var(--dourado);text-decoration:none;margin:0 12px;
+    font-family:'Playfair Display',serif;transition:color .3s;
+  }
+  nav a:hover{color:#fff;}
+  .cart{
+    background:var(--dourado);padding:8px 12px;border-radius:40px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:transform .3s;
+  }
+  .cart:hover{transform:scale(1.05);}
+  .cart img{width:26px;}
+  #cart-count{
+    color:#000;background:var(--dourado);border-radius:50%;
+    padding:2px 6px;margin-left:8px;font-weight:700;min-width:20px;text-align:center;
+  }
+  .banner{
+    text-align:center;padding:84px 20px;
+    background:linear-gradient(0deg,rgba(0,0,0,0.85),rgba(0,0,0,0.85)),
+    url('../imagens/cidade.png') center/cover fixed;
+    color:var(--dourado);
+  }
+  .banner h1{
+    font-family:'Playfair Display',serif;font-size:48px;
+    margin-bottom:10px;text-shadow:0 0 18px rgba(201,163,71,0.25);
+  }
+  .banner p{color:#eee;max-width:760px;margin:10px auto;font-size:18px;}
+  .produtos{padding:48px 36px;text-align:center;}
+  .produtos h2{font-family:'Playfair Display',serif;color:var(--dourado);margin-bottom:24px;}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;
+  }
+  .produto{
+    background:var(--cinza);border-radius:12px;overflow:hidden;
+    border:1px solid rgba(201,163,71,0.12);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .produto:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.6),0 0 26px rgba(201,163,71,0.06);}
+  .produto img{width:100%;height:240px;object-fit:contain;background:#111;}
+  .produto h3{font-family:'Playfair Display',serif;color:var(--dourado);margin:10px 12px 6px;}
+  .produto p{color:var(--dourado);font-weight:700;margin:0 12px 8px;}
+  .produto .desc{font-size:14px;color:#ccc;margin:0 14px 12px;}
+  .produto .actions{
+    display:flex;justify-content:center;align-items:center;gap:8px;
+    padding:0 0 16px;
+  }
+  .produto input[type=number]{
+    width:80px;padding:7px;border:none;border-radius:6px;
+    text-align:center;font-weight:600;background:#222;color:#fff;
+  }
+  .produto button{
+    background:var(--dourado);color:#000;border:none;border-radius:6px;
+    padding:8px 14px;cursor:pointer;font-weight:700;transition:all .3s;
+  }
+  .produto button:hover{
+    background:#d4b24d;transform:scale(1.05);box-shadow:0 0 10px rgba(201,163,71,0.4);
+  }
+  footer{
+    background:#000;color:#aaa;text-align:center;padding:18px 0;
+    border-top:1px solid rgba(201,163,71,0.08);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="../imagens/logo2.0.png" alt="Domark"></div>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="domarkweb.html">Cadastro</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+  <div class="cart" onclick="goToCart()">
+    <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Carrinho">
+    <div id="cart-count">0</div>
+  </div>
+</header>
+
+<section class="banner">
+  <h1>Domark</h1>
+  <p>Seleção exclusiva de gins, whiskies e vodkas — o sabor da sofisticação com etiqueta Domark.</p>
+</section>
+
+<!-- Seção Destaques -->
+<section class="produtos">
+  <h2>Nossos Destaques</h2>
+  <div class="grid" id="destaques-list"></div>
+</section>
+
+<!-- Seção Outras Bebidas -->
+<section class="produtos" style="background:#0a0a0a;">
+  <h2>Outras Bebidas</h2>
+  <div class="grid" id="outras-list"></div>
+</section>
+
+<footer>
+  © 2025 <span style="color:var(--dourado)">Domark</span> — Excelência em Bebidas Premium
+  <br><br>
+
+  <a href="termos.html" style="color:var(--dourado); margin-right:12px; text-decoration:none;">
+    Termos de Uso
+  </a>
+
+  <a href="privacidade.html" style="color:var(--dourado); margin-right:12px; text-decoration:none;">
+    Política de Privacidade
+  </a>
+</footer>
+
+<script>
+const destaques = [
+  {id:1, name:"Whisky Jack Daniel’s Apple – 1L", desc:"A união perfeita entre o clássico Tennessee Whiskey e a doçura refrescante da maçã verde.", price:159.90, img:"../imagens/macaverde.png"},
+  {id:2, name:"Gin Beefeater London Dry - 1L", desc:"Autêntico gin londrino com notas marcantes de zimbro e toques cítricos elegantes.", price:129.90, img:"../imagens/beefeater.png"},
+  {id:3, name:"Vodka Cîroc Red Berry - 1L", desc:"Vodka francesa ultra premium, com sabor vibrante de framboesa e morango silvestre.", price:169.90, img:"../imagens/Ciroc.png"}
+];
+
+const outras = [
+  {id:4, name:"Ballantine's Whisky Finest Blended Escocês - 1 Litro", desc:"Um blend equilibrado com toques de mel, baunilha e um final levemente defumado.", price:79.90, img:"../imagens/ballantines.png"},
+  {id:5, name:"Gin Gordon's London Dry - 1L", desc:"Clássico e versátil, com aroma refrescante de zimbro e notas sutis de coentro e cítricos.", price:89.90, img:"../imagens/gordon´s.png"},
+  {id:6, name:"Absolut Vodka - 1L", desc:"Ícone mundial da pureza, com sabor suave, marcante e perfeito para qualquer drink.", price:99.90, img:"../imagens/Vodka.png"}
+];
+
+function renderProducts(list, containerId){
+  const grid=document.getElementById(containerId);
+  list.forEach(p=>{
+    const div=document.createElement("div");
+    div.className="produto";
+    div.innerHTML=`
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p>R$ ${p.price.toFixed(2)}</p>
+      <div class="desc">${p.desc}</div>
+      <div class="actions">
+        <input type="number" min="1" value="1" id="qtd-${p.id}">
+        <button onclick="addToCart(${p.id}, '${containerId}')">Adicionar</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+renderProducts(destaques,"destaques-list");
+renderProducts(outras,"outras-list");
+
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+updateCartCount();
+
+function addToCart(id, origin){
+  const user = localStorage.getItem('userRegistered');
+  if(!user){
+    alert("Você precisa se cadastrar para adicionar itens!");
+    window.location.href="domarkweb.html";
+    return;
+  }
+  const all=[...destaques,...outras];
+  const product = all.find(p=>p.id===id);
+  const qtd = parseInt(document.getElementById(`qtd-${id}`).value);
+  const existing = cart.find(item=>item.id===id);
+  if(existing){ existing.qtd += qtd; } else { cart.push({...product, qtd}); }
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount(true);
+}
+
+function updateCartCount(animate=false){
+  const count = cart.reduce((sum,item)=>sum+item.qtd,0);
+  const el=document.getElementById('cart-count');
+  el.textContent=count;
+  if(animate){
+    el.style.transition="transform .3s";
+    el.style.transform="scale(1.3)";
+    setTimeout(()=>el.style.transform="scale(1)",300);
+  }
+}
+
+function goToCart(){
+  const user = localStorage.getItem('userRegistered');
+  if(!user){
+    alert("Você precisa estar logado para acessar o carrinho!");
+    window.location.href="domarkweb.html";
+    return;
+  }
+  if(cart.length===0){alert("Seu carrinho está vazio!");return;}
+  window.location.href="carrinho.html";
+}
+</script>
+</body>
+</html>
+
+
+
+

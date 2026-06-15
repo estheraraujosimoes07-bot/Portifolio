@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domark - Formas de Pagamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --preto:#000000;
+    --dourado:#C9A347;
+    --vermelho:#8B0000;
+    --cinza:#1a1a1a;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--preto);
+    color:#f2f2f2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* HEADER */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 28px;
+    background:#000;
+    border-bottom:2px solid rgba(201,163,71,0.12);
+    position:sticky;top:0;z-index:10;
+  }
+
+  .logo img{width:160px;filter: drop-shadow(0 0 12px rgba(201,163,71,0.35));}
+
+  nav a{
+    color:var(--dourado);
+    text-decoration:none;
+    margin:0 12px;
+    font-family:'Playfair Display',serif;
+    transition:color .3s;
+  }
+  nav a:hover{color:#fff;}
+
+  /* CONTAINER */
+  .container{
+    flex:1;
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+  }
+
+  h1{
+    color:var(--dourado);
+    font-family:'Playfair Display',serif;
+    margin-bottom:20px;
+    text-align:center;
+  }
+
+  p{
+    text-align:center;
+    color:#ccc;
+    margin-bottom:35px;
+  }
+
+  /* CAIXAS DE PAGAMENTO */
+  .pagamentos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+  }
+
+  .opcao{
+    background:var(--cinza);
+    padding:25px;
+    border-radius:12px;
+    border:1px solid rgba(201,163,71,0.18);
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+  }
+
+  .opcao:hover{
+    transform:scale(1.05);
+    border-color:var(--dourado);
+    box-shadow:0 0 12px rgba(201,163,71,0.35);
+  }
+
+  .opcao img{
+    width:85px;
+    margin-bottom:12px;
+  }
+
+  .opcao span{
+    display:block;
+    font-size:18px;
+    color:var(--dourado);
+    font-family:'Playfair Display',serif;
+  }
+
+  footer{
+    background:#000;
+    color:#aaa;
+    text-align:center;
+    padding:18px 0;
+    border-top:1px solid rgba(201,163,71,0.08);
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><img src="../imagens/logo2.0.png" alt="Domark"></div>
+  <nav>
+      <a href="index.html">Início</a>
+      <a href="domarkweb.html">Cadastro</a>
+      <a href="carrinho.html">Carrinho</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Escolha sua Forma de Pagamento</h1>
+  <p>Selecione uma opção abaixo para finalizar sua compra.</p>
+
+  <div class="pagamentos">
+
+    <div class="opcao" onclick="selecionarPagamento('cartao')">
+      <img src="../imagens/cartao.png" alt="Cartão">
+      <span>Cartão de Crédito</span>
+    </div>
+
+    <div class="opcao" onclick="selecionarPagamento('pix')">
+      <img src="../imagens/pix.png" alt="PIX">
+      <span>PIX</span>
+    </div>
+
+    <div class="opcao" onclick="selecionarPagamento('boleto')">
+      <img src="../imagens/boleto.png" alt="Boleto">
+      <span>Boleto Bancário</span>
+    </div>
+
+  </div>
+</div>
+
+<footer>© 2025 <span style="color:var(--dourado)">Domark</span> — Excelência em Bebidas Premium</footer>
+
+
+<script>
+function selecionarPagamento(tipo){
+
+  // salva a forma de pagamento
+  localStorage.setItem('forma_pagamento', tipo);
+
+  // redireciona automaticamente
+  if(tipo === "cartao"){
+      window.location.href = "pagamento_cartao.html";
+  }
+  if(tipo === "pix"){
+      window.location.href = "pagamento_pix.html";
+  }
+  if(tipo === "boleto"){
+      window.location.href = "pagamento_boleto.html";
+  }
+}
+</script>
+
+</body>
+</html>

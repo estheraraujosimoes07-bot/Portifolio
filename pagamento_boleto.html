@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento por Boleto - Domark</title>
+ 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap%22 rel="stylesheet">
+ 
+<style>
+  :root{
+    --preto:#000000;
+    --dourado:#C9A347;
+    --cinza:#1a1a1a;
+  }
+ 
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:var(--preto);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+ 
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 28px;
+    background:#000;
+    border-bottom:2px solid rgba(201,163,71,0.12);
+  }
+ 
+  .logo img{width:160px;}
+ 
+  .container{
+    flex:1;
+    max-width:700px;
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+  }
+ 
+  h1{
+    font-family:'Playfair Display',serif;
+    color:var(--dourado);
+    margin-bottom:20px;
+  }
+ 
+  .boleto-box{
+    background:var(--cinza);
+    padding:30px;
+    border-radius:12px;
+    border:1px solid rgba(201,163,71,0.18);
+    text-align:center;
+  }
+ 
+  /* Código de barras */
+  .codigo-barras{
+    font-family:'Libre Barcode 128', cursive;
+    font-size:48px;
+    letter-spacing:3px;
+    color:#fff;
+    margin:20px 0;
+  }
+ 
+  .linha-num{
+    font-size:15px;
+    margin-top:10px;
+    color:#ccc;
+  }
+ 
+  .btn{
+    display:block;
+    width:100%;
+    max-width:260px;
+    margin:30px auto 0;
+    padding:14px 0;
+    background:var(--dourado);
+    color:#000;
+    text-align:center;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:700;
+    transition:.3s;
+  }
+ 
+  .btn:hover{
+    transform:scale(1.05);
+    background:#d5b14a;
+  }
+ 
+  footer{
+    background:#000;
+    text-align:center;
+    padding:18px 0;
+    color:#aaa;
+  }
+</style>
+ 
+<link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+128&display=swap" rel="stylesheet">
+ 
+</head>
+<body>
+ 
+<header>
+  <div class="logo"><img src="../imagens/logo2.0.png"></div>
+</header>
+ 
+<div class="container">
+  <h1>Boleto Gerado</h1>
+ 
+  <div class="boleto-box">
+ 
+    <div class="codigo-barras">|| ||| |||| || | ||||| || |||</div>
+ 
+    <div class="linha-num">
+      34191.79001 01043.510047 91020.150008 5 88540000010000
+    </div>
+ 
+    <p style="margin-top:20px;color:#ccc">
+      Utilize este código de barras para realizar o pagamento do boleto.
+    </p>
+  </div>
+ 
+  <a href="checkout.html" class="btn">Concluir Pagamento</a>
+</div>
+ 
+<footer>© 2025 <span style="color:var(--dourado)">Domark</span></footer>
+ 
+</body>
+</html> 
